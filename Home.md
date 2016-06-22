@@ -36,10 +36,10 @@ compile 'com.google.android.gms:play-services-base:9.0.1'
 >  NOTE: If you are using some other libraries of play-service other than the mentioned above, must use of same version i-e 9.0.1, otherwise there is a high possibility of getting errors.
 
 - Now create a class that implements the interface mobi.parktag.sdk.ParktagInterface (Preferably Application class), this interface includes following methods:  
-- ```java 
-  public void vacatedParking(Location startLocation, long timeOfDetection,      TransportMode transportMode) 
-  ``` 
-  - This method is invoked when ParkTAG detects that the user has just vacated a parking spot and have started a new trip.
+  ```java 
+  public void vacatedParking(Location startLocation, long timeOfDetection, TransportMode transportMode) 
+  ```
+  This method is invoked when ParkTAG detects that the user has just vacated a     parking spot and have started a new trip.
 
 ```java 
 public void vehicleParked(Location parkedLocation, long startTime, long endTime, TransportMode transportMode)
