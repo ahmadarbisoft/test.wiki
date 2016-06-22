@@ -4,7 +4,7 @@
 
 The parking detection API (patent pending) allows you to retrieve real-time updates on the parking status of a user. You can run the API in apps designed for Android and iOS devices. No additional in-car hardware is required. 
 
-##### Main features include detecting when a user..
+###### Main features include detecting when a user..
 ...is searching for parking (BETA), 
 ...has parked,  
 ...has vacated a parking spot,  
@@ -22,7 +22,7 @@ Please follow these steps in order to integrate ParkTAG SDK in your project.
 
 - Copy provided ParkTagSDK JAR to your app's libs folder  
 - Open the build.gradle file inside your application module directory and add following lines under relevant tags  
-```sh
+```
 android
 {...
 useLibrary  'org.apache.http.legacy'
