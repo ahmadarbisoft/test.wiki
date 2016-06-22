@@ -15,6 +15,9 @@ You may use the parking updates to trigger events or notifications specific to y
 We wish you great enjoyment with this API and welcome any feedback you might have for us. 
 Your ParkTAG Dev Team,
 
+## Sample Project:
+Sample project is also attached in zip package, just add your sdk key in manifest file of project and run the project for quick demo.
+
 ## Integration Steps
 Please follow these steps in order to integrate ParkTAG SDK in your project.
 
@@ -378,5 +381,3 @@ public interface ParktagInterface {
 }
 ```
 
-## Sample Project:
-Sample project is also attached in zip package, just add your sdk key in manifest file of project and run the project for quick demo.
