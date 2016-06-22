@@ -194,7 +194,8 @@ Parktag.getInstance(context).stop();
 ```jave
 parktag.setAppOnCreate(this);
 ```
-- In version 2.1.0 we added new sdk event method i-e "vehicleParkedSuspected", introduced multiclass vehicle detection (transport mode) and added wifi state change filter ("android.net.wifi.STATE_CHANGE") in ParktagReceiver receiver;
+- In version 2.1.0 we added new sdk event method i-e "vehicleParkedSuspected", introduced multiclass vehicle detection (transport mode) and added wifi state change filter ("android.net.wifi.STATE_CHANGE") in ParktagReceiver receiver.  
+
 ## Methods
 ```java
 public class Parktag {
