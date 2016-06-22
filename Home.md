@@ -40,28 +40,28 @@ compile 'com.google.android.gms:play-services-base:9.0.1'
 ```java 
 public void vacatedParking(Location startLocation, long timeOfDetection, TransportMode transportMode) 
 ``` 
-This method is invoked when ParkTAG detects that the user has just vacated a parking spot and have started a new trip.
+1. This method is invoked when ParkTAG detects that the user has just vacated a parking spot and have started a new trip.
 
 ```java 
 public void vehicleParked(Location parkedLocation, long startTime, long endTime, TransportMode transportMode)
 ```
-This method is invoked when ParkTAG detects that the user has just parked his vehicle.
+2. This method is invoked when ParkTAG detects that the user has just parked his vehicle.
 ```java 
 public void vehicleParkedSuspected(Location parkedLocation, long startTime, long endTime, TransportMode transportMode)
 ```
-This method is invoked when ParkTAG suspects that user has parked his vehicle. If you need only confirmed parked events, use vehicleParked method instead
+3. This method is invoked when ParkTAG suspects that user has parked his vehicle. If you need only confirmed parked events, use vehicleParked method instead
 ```java 
 public void lookingForParking(Location location)
 ```
-This method is invoked when ParkTAG detects that the user is looking for parking. This method is in Beta state.
+4. This method is invoked when ParkTAG detects that the user is looking for parking. This method is in Beta state.
 ```java 
 public void newLocationReceived(Location location)
 ```
-This method is invoked when ParkTAG receives new location from its location provider
+5. This method is invoked when ParkTAG receives new location from its location provider
 ```java 
 public void activationFailed(int errorCode)
 ```
-This method is called when there is any failure in activation of ParkTAG
+6. This method is called when there is any failure in activation of ParkTAG
 - Once this is done Override the onCreate() Method of Application class and pass the implementation of mobi.parktag.sdk.ParktagInterface interface to ParkTagSdk using following method:  
 ```java 
  public class YOUR_APPLICATION_CLASS extends Application {
@@ -80,12 +80,13 @@ This method is called when there is any failure in activation of ParkTAG
         }
   }
 ```
-- Add following tags in 'AndroidManifest.xml'  
-YOUR_API_KEY provided with meta-data tag  
+- Add following tags in **AndroidManifest.xml**  
+
+1. **YOUR_API_KEY** provided with meta-data tag  
 ```xml 
 <meta-data android:name="mobi.parktag.sdk.api.key" android:value="YOUR_API_KEY" />
 ```
-Google Play services version under Application tag in manifest i.e.
+2. Google Play services version under Application tag in manifest i.e.
 ```xml 
 <meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version" />
 ```
@@ -175,15 +176,15 @@ Parktag.getInstance(context).stop();
 #### Marshmallow's Compatibility:
 
 - As Marshmallow (API 23) has been rolled out, it is recommended to set your app target level to 23 or above and prompt users to grant permissions at runtime.
-- For apps having target api level 23 or above.
-ParkTag tracker needs Locations access to get started. It is developer's responsibility to prompt the user to grant "Location" permission before starting the Tracker.
-Since users can revoke "Location" permission at any time from the app Settings screen, note that this will also disable Tracker as well.
-Please note, if user re-grants the same permission again from the app Settings, this will not automatically enable the Tracker.
-ParkTAG Sdk is using 'Appache HTTP Client' and as marshmallow removes support for it, you need to add it's library declaration (with relevant proguarding rules) in your apps's gradle file. Ref: [Apache HTTP Client Removal](https://developer.android.com/about/versions/marshmallow/android-6.0-changes.html?hl=es#behavior-apache-http-client)
-- For apps having target api level less than 23.
-Tracker will run normally for all devices having OS less than 23.
-For marshmallow and above devices, all permissions will be granted by default and tracker will run normally too.
-But if a marshmallow or above user revokes "Location" permission from app settings, tracker will not work properly because app will not be able to get user's location.
+- For apps having target api level 23 or above.  
+  - ParkTag tracker needs Locations access to get started. It is developer's responsibility to prompt the user to grant "Location" permission before starting the Tracker.
+  - Since users can revoke "Location" permission at any time from the app Settings screen, note that this will also disable Tracker as well.
+  - Please note, if user re-grants the same permission again from the app Settings, this will not automatically enable the Tracker.
+  - ParkTAG Sdk is using 'Appache HTTP Client' and as marshmallow removes support for it, you need to add it's library declaration (with relevant proguarding rules) in your apps's gradle file. Ref: [Apache HTTP Client Removal](https://developer.android.com/about/versions/marshmallow/android-6.0-changes.html?hl=es#behavior-apache-http-client)
+- For apps having target api level less than 23.  
+  - Tracker will run normally for all devices having OS less than 23.
+  - For marshmallow and above devices, all permissions will be granted by default and tracker will run normally too.
+  - But if a marshmallow or above user revokes "Location" permission from app settings, tracker will not work properly because app will not be able to get user's location.
 - See [Permissions](https://developer.android.com/training/permissions/index.html?hl=es) documentation for more details.
 ## Release Notes (skip them if you are integrating first time) :
 
