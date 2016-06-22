@@ -36,32 +36,31 @@ compile 'com.google.android.gms:play-services-base:9.0.1'
 >  NOTE: If you are using some other libraries of play-service other than the mentioned above, must use of same version i-e 9.0.1, otherwise there is a high possibility of getting errors.
 
 - Now create a class that implements the interface mobi.parktag.sdk.ParktagInterface (Preferably Application class), this interface includes following methods:  
-  ```java 
+```java 
   public void vacatedParking(Location startLocation, long timeOfDetection, TransportMode transportMode) 
-  ```
-  
-This method is invoked when ParkTAG detects that the user has just vacated a     parking spot and have started a new trip.
+```
+This method is invoked when ParkTAG detects that the user has just vacated a   parking spot and have started a new trip.
 
 ```java 
 public void vehicleParked(Location parkedLocation, long startTime, long endTime, TransportMode transportMode)
 ```
-b. This method is invoked when ParkTAG detects that the user has just parked his vehicle.
+This method is invoked when ParkTAG detects that the user has just parked his vehicle.
 ```java 
 public void vehicleParkedSuspected(Location parkedLocation, long startTime, long endTime, TransportMode transportMode)
 ```
-c. This method is invoked when ParkTAG suspects that user has parked his vehicle. If you need only confirmed parked events, use vehicleParked method instead
+This method is invoked when ParkTAG suspects that user has parked his vehicle. If you need only confirmed parked events, use vehicleParked method instead
 ```java 
 public void lookingForParking(Location location)
 ```
-d. This method is invoked when ParkTAG detects that the user is looking for parking. This method is in Beta state.
+This method is invoked when ParkTAG detects that the user is looking for parking. This method is in Beta state.
 ```java 
 public void newLocationReceived(Location location)
 ```
-e. This method is invoked when ParkTAG receives new location from its location provider
+This method is invoked when ParkTAG receives new location from its location provider
 ```java 
 public void activationFailed(int errorCode)
 ```
-f. This method is called when there is any failure in activation of ParkTAG
+This method is called when there is any failure in activation of ParkTAG
 - Once this is done Override the onCreate() Method of Application class and pass the implementation of mobi.parktag.sdk.ParktagInterface interface to ParkTagSdk using following method:  
 ```java 
  public class YOUR_APPLICATION_CLASS extends Application {
@@ -82,15 +81,15 @@ f. This method is called when there is any failure in activation of ParkTAG
 ```
 - Add following tags in **AndroidManifest.xml**  
 
-a. YOUR_API_KEY provided with meta-data tag  
+YOUR_API_KEY provided with meta-data tag  
 ```xml 
 <meta-data android:name="mobi.parktag.sdk.api.key" android:value="YOUR_API_KEY" />
 ```
-b. Google Play services version under Application tag in manifest i.e.
+Google Play services version under Application tag in manifest i.e.
 ```xml 
 <meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version" />
 ```
-c. Permission tags
+Permission tags
 ```xml
 <uses-permission android:name="android.permission.INTERNET"/>
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
@@ -99,14 +98,14 @@ c. Permission tags
 <uses-permission android:name="com.google.android.gms.permission.ACTIVITY_RECOGNITION"/>
 <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
 ```
-d. Service tags
+Service tags
 ```xml 
 <service android:name="mobi.parktag.sdk.detection.services.ParktagCellManager" android:exported="false" />
 <service android:name="mobi.parktag.sdk.detection.services.ParktagService" android:exported="false" />
 <service android:name="mobi.parktag.sdk.detection.services.ParktagLocationManager" android:exported="false" />
 <service android:name="mobi.parktag.sdk.detection.services.ParktagComService" android:exported="false" />
 ```
-e. Receivers
+Receivers
 ```xml
 <receiver android:name="mobi.parktag.sdk.detection.recievers.ParktagReceiver" >
     <intent-filter>
