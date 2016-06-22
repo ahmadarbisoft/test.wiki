@@ -185,9 +185,9 @@ Parktag.getInstance(context).stop();
   - Tracker will run normally for all devices having OS less than 23.
   - For marshmallow and above devices, all permissions will be granted by default and tracker will run normally too.
   - But if a marshmallow or above user revokes "Location" permission from app settings, tracker will not work properly because app will not be able to get user's location.
-- See [Permissions](https://developer.android.com/training/permissions/index.html?hl=es) documentation for more details.
-## Release Notes (skip them if you are integrating first time) :
+- See [Permissions](https://developer.android.com/training/permissions/index.html?hl=es) documentation for more details.  
 
+## Release Notes (skip them if you are integrating first time) :
 - 15.44 version and onwards there is no need to restart tracker in your app BOOT_COMPLETED receiver.
 - Marhsmallow(Permissions) compatibility has been added from version 16.10. Its recommended to go through the whole document for it.
 - From version 16.10 add following line within onCreate() method of you Application class.
