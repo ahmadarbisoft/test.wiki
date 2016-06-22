@@ -39,7 +39,8 @@ compile 'com.google.android.gms:play-services-base:9.0.1'
   ```java 
   public void vacatedParking(Location startLocation, long timeOfDetection, TransportMode transportMode) 
   ```
-  This method is invoked when ParkTAG detects that the user has just vacated a     parking spot and have started a new trip.
+  
+This method is invoked when ParkTAG detects that the user has just vacated a     parking spot and have started a new trip.
 
 ```java 
 public void vehicleParked(Location parkedLocation, long startTime, long endTime, TransportMode transportMode)
