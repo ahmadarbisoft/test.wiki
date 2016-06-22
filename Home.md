@@ -82,7 +82,7 @@ f. This method is called when there is any failure in activation of ParkTAG
 ```
 - Add following tags in **AndroidManifest.xml**  
 
-a. **YOUR_API_KEY** provided with meta-data tag  
+a. YOUR_API_KEY provided with meta-data tag  
 ```xml 
 <meta-data android:name="mobi.parktag.sdk.api.key" android:value="YOUR_API_KEY" />
 ```
