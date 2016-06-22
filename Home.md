@@ -4,7 +4,7 @@
 
 The parking detection API (patent pending) allows you to retrieve real-time updates on the parking status of a user. You can run the API in apps designed for Android and iOS devices. No additional in-car hardware is required. 
 
-##### Main features include detecting when a user...
+##### Main features include detecting when a user..
 ...is searching for parking (BETA), 
 ...has parked,  
 ...has vacated a parking spot,  
@@ -67,6 +67,7 @@ This method is called when there is any failure in activation of ParkTAG
 - Once this is done Override the onCreate() Method of Application class and pass the implementation of mobi.parktag.sdk.ParktagInterface interface to ParkTagSdk using following method:  
 ```java 
  public class YOUR_APPLICATION_CLASS extends Application {
+
         @Override
         public void onCreate() {
         super.onCreate();
@@ -77,7 +78,7 @@ This method is called when there is any failure in activation of ParkTAG
         // set this to get event callbacks
         parktag.setListener(parktagListenerInstance);	        		
         
-        //Your app code...
+        //Your app code..
         }
   }
 ```
