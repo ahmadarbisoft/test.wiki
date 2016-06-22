@@ -1,7 +1,6 @@
 # Android ParkTAG SDK Documentation
 ## SDK Version (2.1.0)
 ## Introduction
-
 The parking detection API (patent pending) allows you to retrieve real-time updates on the parking status of a user. You can run the API in apps designed for Android and iOS devices. No additional in-car hardware is required. 
 
 ###### Main features include detecting when a user..
@@ -17,7 +16,6 @@ We wish you great enjoyment with this API and welcome any feedback you might hav
 Your ParkTAG Dev Team,
 
 ## Integration Steps
-
 Please follow these steps in order to integrate ParkTAG SDK in your project.
 
 - Copy provided ParkTagSDK JAR to your app's libs folder  
@@ -92,7 +90,6 @@ Google Play services version under Application tag in manifest i.e.
 <meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version" />
 ```
 ##### Permission tags
-
 ```xml
 <uses-permission android:name="android.permission.INTERNET"/>
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
@@ -102,7 +99,6 @@ Google Play services version under Application tag in manifest i.e.
 <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
 ```
 ##### Service tags
-
 ```xml 
 <service android:name="mobi.parktag.sdk.detection.services.ParktagCellManager" android:exported="false" />
 <service android:name="mobi.parktag.sdk.detection.services.ParktagService" android:exported="false" />
@@ -110,7 +106,6 @@ Google Play services version under Application tag in manifest i.e.
 <service android:name="mobi.parktag.sdk.detection.services.ParktagComService" android:exported="false" />
 ```
 ##### Receivers
-
 ```xml
 <receiver android:name="mobi.parktag.sdk.detection.recievers.ParktagReceiver" >
     <intent-filter>
@@ -166,7 +161,6 @@ That's it! Congratulations, you have successfully integrated ParkTagSdk with you
 Now you just need to start and stop ParkTag tracker by using following methods accordingly
 
 ##### Start:
-
 ```java
 Parktag instance = Parktag.getInstance(context);  
 // To enable in full precision mode  
@@ -175,7 +169,6 @@ instance.enableFullPrecision(true);
 instance.start();
 ```
 ##### Stop:
-
 ```java
 Parktag.getInstance(context).stop();  
 ```
@@ -291,7 +284,6 @@ public class Parktag {
 ```
 
 ## Interface Methods
-
 ```java
 /**
 * This is an interface which needs to be implemented
@@ -386,5 +378,4 @@ public interface ParktagInterface {
 ```
 
 ## Sample Project:
-
 Sample project is also attached in zip package, just add your sdk key in manifest file of project and run the project for quick demo.
