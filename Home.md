@@ -108,7 +108,7 @@ Service tags
 <service android:name="mobi.parktag.sdk.detection.services.ParktagLocationManager" android:exported="false" />
 <service android:name="mobi.parktag.sdk.detection.services.ParktagComService" android:exported="false" />
 ```
-Receivers
+Receivers tags
 ```xml
 <receiver android:name="mobi.parktag.sdk.detection.recievers.ParktagReceiver" >
     <intent-filter>
@@ -380,4 +380,3 @@ public interface ParktagInterface {
 	public void activationFailed(int errorCode);
 }
 ```
-
